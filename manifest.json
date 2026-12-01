@@ -1,0 +1,16 @@
+{
+  "name": "민초핑 비서실",
+  "short_name": "민초핑 비서실",
+  "description": "민초핑의 5개 방 비서실 — 지휘실, 수학, 컨텐츠, 꼬미, 쿠파스",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF4E7",
+  "theme_color": "#FBF4E7",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-360.png", "sizes": "360x360", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
