@@ -72,15 +72,14 @@ input,textarea,select{font:inherit; color:inherit}
   margin:1px 0 0; font-size:11px; color:var(--ink-3); letter-spacing:0;
 }
 .tabs{
-  display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
-  padding:2px 14px 12px; -webkit-overflow-scrolling:touch;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:7px;
+  padding:2px 14px 12px;
 }
-.tabs::-webkit-scrollbar{display:none}
 .tab{
-  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
-  padding:9px 13px; border-radius:999px;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  padding:9px 6px; border-radius:999px;
   background:#FFFCF5; border:1px solid var(--line);
-  color:var(--ink-2); font-size:13px; font-weight:700; white-space:nowrap;
+  color:var(--ink-2); font-size:12.5px; font-weight:700; white-space:nowrap;
   box-shadow:0 1px 3px rgba(122,78,45,.04);
   transition:transform .15s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
 }
@@ -743,10 +742,6 @@ details.stu textarea{min-height:72px; font-size:13px}
       t.setAttribute('aria-selected', t.dataset.view === view ? 'true' : 'false');
     });
     document.getElementById('brandSub').textContent = TITLES[view] || TITLES.map;
-    var activeTab = $('.tab[data-view="'+view+'"]');
-    if(activeTab && activeTab.scrollIntoView){
-      activeTab.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
-    }
     if(!opts || !opts.keepScroll){ window.scrollTo(0, 0); }
     try{ history.replaceState(null,'', view === 'map' ? location.pathname : '#'+view); }catch(e){}
     if(view === 'map') refreshMapStatus();
