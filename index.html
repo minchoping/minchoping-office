@@ -165,7 +165,7 @@ h2,h3,h4{margin:0; letter-spacing:-.02em}
   position:relative; border-radius:24px; overflow:hidden;
   background:#EFE2CC; border:1px solid #E7D7BB;
   box-shadow:0 12px 28px rgba(105,68,38,.16);
-  margin-bottom:12px;
+  margin:0 0 12px;
 }
 .mapwrap img.map{
   width:100%; height:auto; display:block; transform-origin:52% 46%;
@@ -429,12 +429,12 @@ details.stu textarea{min-height:72px; font-size:13px}
       <button class="toggle" id="motionBtn" aria-pressed="true">✨ 움직임 ON</button>
     </div>
 
-    <figure class="mapwrap" id="mapwrap" style="margin-left:0;margin-right:0">
+    <figure class="mapwrap" id="mapwrap">
       <img class="map" src="office-map.jpg" alt="민초핑 비서실 5개 방 아이소메트릭 일러스트 — 지휘실, 수학, 컨텐츠, 꼬미, 쿠파스" width="1080" height="1440">
       <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <button class="hotspot" style="left:50%; top:23%" data-view="command" aria-label="지휘실로 들어가기">🎯 지휘실</button>
+      <button class="hotspot" style="left:50%; top:25%" data-view="command" aria-label="지휘실로 들어가기">🎯 지휘실</button>
       <button class="hotspot" style="left:22%; top:41%" data-view="math" aria-label="수학 방으로 들어가기">📐 수학</button>
-      <button class="hotspot" style="left:74%; top:44%" data-view="content" aria-label="컨텐츠 방으로 들어가기">✍️ 컨텐츠</button>
+      <button class="hotspot" style="left:75%; top:48%" data-view="content" aria-label="컨텐츠 방으로 들어가기">✍️ 컨텐츠</button>
       <button class="hotspot" style="left:23%; top:67%" data-view="kkomi" aria-label="꼬미 방으로 들어가기">🧸 꼬미</button>
       <button class="hotspot" style="left:75%; top:71%" data-view="kufas" aria-label="쿠파스 방으로 들어가기">🛒 쿠파스</button>
     </figure>
@@ -747,7 +747,7 @@ details.stu textarea{min-height:72px; font-size:13px}
     if(activeTab && activeTab.scrollIntoView){
       activeTab.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
     }
-    if(!opts || !opts.keepScroll){ window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'}); }
+    if(!opts || !opts.keepScroll){ window.scrollTo(0, 0); }
     try{ history.replaceState(null,'', view === 'map' ? location.pathname : '#'+view); }catch(e){}
     if(view === 'map') refreshMapStatus();
     if(view === 'command') renderTodos();
@@ -816,19 +816,20 @@ details.stu textarea{min-height:72px; font-size:13px}
         li.className = 'item' + (it.done ? ' done' : '');
         li.innerHTML = '<button class="box" type="button" aria-label="체크">' + (it.done ? '✓' : '') + '</button>'
                      + '<span class="label"></span>'
-                     + '<button class="del" type="button" aria-label="삭제">×</button>';
+                     + (opts.noDelete ? '' : '<button class="del" type="button" aria-label="삭제">×</button>');
         li.querySelector('.label').textContent = it.text;
         li.querySelector('.box').addEventListener('click', function(){
           it.done = !it.done;
           save(opts.key, state);
           render();
         });
-        li.querySelector('.del').addEventListener('click', function(){
+        var del = li.querySelector('.del');
+        if(del){ del.addEventListener('click', function(){
           state = state.filter(function(s){ return s.id !== it.id; });
           save(opts.key, state);
           render();
           toast('목록에서 뺐어요');
-        });
+        }); }
         listEl.appendChild(li);
       });
       var done = state.filter(function(s){ return s.done; }).length;
@@ -936,7 +937,7 @@ details.stu textarea{min-height:72px; font-size:13px}
 
   /* ---------- 수학: 크몽 체크리스트 ---------- */
   checklist({
-    key:'kmong', list:'#kmongList', bar:'#kmongBar', count:'#kmongCount',
+    key:'kmong', list:'#kmongList', bar:'#kmongBar', count:'#kmongCount', noDelete:true,
     items:[
       {id:'k1', text:'전자책 주제·타깃 확정 (학부모)', done:true},
       {id:'k2', text:'목차 잡고 원고 1장부터 쓰기', done:false},
@@ -948,7 +949,7 @@ details.stu textarea{min-height:72px; font-size:13px}
 
   /* ---------- 컨텐츠: 애드포스트 ---------- */
   checklist({
-    key:'adpost', list:'#adList', bar:'#adBar', count:'#adCount',
+    key:'adpost', list:'#adList', bar:'#adBar', count:'#adCount', noDelete:true,
     items:[
       {id:'a1', text:'12월 애드포스트 신청서 제출', done:false},
       {id:'a2', text:'정산 계좌·세금 정보 확인', done:false},
@@ -959,7 +960,7 @@ details.stu textarea{min-height:72px; font-size:13px}
 
   /* ---------- 꼬미: MV ---------- */
   checklist({
-    key:'mv', list:'#mvList', bar:'#mvBar', count:'#mvCount',
+    key:'mv', list:'#mvList', bar:'#mvBar', count:'#mvCount', noDelete:true,
     items:[
       {id:'m1', text:'1번 장면 — 이미지 · 6초 영상 완료', done:true},
       {id:'m2', text:'2번 장면 — 이미지 · 6초 영상 완료', done:true},
@@ -1014,7 +1015,8 @@ details.stu textarea{min-height:72px; font-size:13px}
 
   /* ---------- 쿠파스: 목표 ---------- */
   var goalInput = $('#goalInput');
-  goalInput.value = load('goal', '');
+  var savedGoal = (load('goal', '') || '').replace(/[^0-9]/g, '');
+  goalInput.value = savedGoal ? Number(savedGoal).toLocaleString('ko-KR') : '';
   function paintGoal(){
     var raw = (goalInput.value || '').replace(/[^0-9]/g, '');
     if(!raw){ $('#goalEcho').textContent = '목표를 적어두면 여기에 남아 있어요.'; return; }
