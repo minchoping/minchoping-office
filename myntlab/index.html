@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>민트랩 추천템 모음 | MyntLab</title>
+<meta name="description" content="민트랩이 직접 써보고 고른 테크 장비·아이폰 악세사리·육아템·장보기 추천템 모음. 카테고리와 검색으로 바로 찾아보세요.">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="민트랩 추천템 모음 | MyntLab">
+<meta property="og:description" content="테크 장비부터 육아템까지, 민트랩 추천템 132개를 한 페이지에서.">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{
+  --mint:#0F766E; --mint-2:#14B8A6; --mint-3:#5EEAD4; --mint-soft:#E6F7F3; --mint-soft-2:#F2FBF8;
+  --ink:#0F172A; --ink-2:#334155; --ink-3:#64748B; --ink-4:#94A3B8;
+  --line:#E2E8F0; --line-2:#EDF2F7; --card:#FFFFFF; --bg:#F7FAF9;
+  --gold:#B45309; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05);
+  --r:18px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  font-size:15px; line-height:1.5; letter-spacing:-.012em;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+a{color:inherit; text-decoration:none}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  padding:calc(22px + env(safe-area-inset-top)) 18px 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #D7F5EC 0%, rgba(215,245,236,0) 58%),
+    radial-gradient(90% 70% at 0% 8%, #EAF9F4 0%, rgba(234,249,244,0) 60%),
+    #FFFFFF;
+  border-bottom:1px solid var(--line-2);
+}
+.hero::after{
+  content:""; position:absolute; right:-46px; top:-56px; width:190px; height:190px; border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(20,184,166,.16), rgba(20,184,166,0) 70%);
+  pointer-events:none;
+}
+.brand{display:flex; align-items:center; gap:11px; position:relative; z-index:1}
+.mark{
+  width:46px; height:46px; border-radius:14px; flex:0 0 auto;
+  background:linear-gradient(145deg,#0F766E,#14B8A6);
+  display:grid; place-items:center; box-shadow:0 8px 18px rgba(15,118,110,.22);
+}
+.mark svg{width:26px; height:26px; display:block}
+.brand h1{margin:0; font-size:21px; font-weight:800; letter-spacing:-.03em; line-height:1.15}
+.brand h1 .en{font-size:11px; font-weight:700; color:var(--mint); letter-spacing:.14em; margin-left:6px; vertical-align:2px; text-transform:uppercase}
+.tagline{margin:3px 0 0; font-size:13px; color:var(--ink-3); letter-spacing:-.01em}
+.stats{display:flex; gap:6px; margin-top:16px; flex-wrap:wrap; position:relative; z-index:1}
+.stat{
+  display:inline-flex; align-items:baseline; gap:4px;
+  background:#FFFFFF; border:1px solid var(--line-2); color:var(--ink-2);
+  padding:5px 10px; border-radius:999px; font-size:11.5px; font-weight:600;
+  box-shadow:0 1px 2px rgba(15,23,42,.03);
+}
+.stat b{color:var(--mint); font-size:12.5px; font-weight:800}
+
+/* ---------- disclosure ---------- */
+.disclosure{
+  margin-top:14px; position:relative; z-index:1;
+  background:var(--mint-soft-2); border:1px solid #CFEDE6; border-radius:14px;
+  padding:11px 12px; display:flex; gap:9px; align-items:flex-start;
+}
+.disclosure .di{font-size:14px; line-height:1.2; flex:0 0 auto; margin-top:1px}
+.disclosure p{margin:0; font-size:11.5px; line-height:1.55; color:#0B5F58; letter-spacing:-.01em}
+.disclosure p b{font-weight:800}
+.disclosure .src{color:#5E8F89; font-weight:500}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(247,250,249,.92); -webkit-backdrop-filter:saturate(160%) blur(12px); backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line-2); padding:10px 0 8px;
+}
+.searchwrap{padding:0 16px}
+.search{
+  display:flex; align-items:center; gap:8px; background:#fff;
+  border:1px solid var(--line); border-radius:14px; padding:0 12px; height:44px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04); transition:border-color .15s, box-shadow .15s;
+}
+.search:focus-within{border-color:var(--mint-2); box-shadow:0 0 0 3px rgba(20,184,166,.14)}
+.search svg{width:17px; height:17px; flex:0 0 auto; color:var(--ink-4)}
+.search input{
+  border:0; outline:0; background:transparent; width:100%; height:100%;
+  font:inherit; font-size:14.5px; color:var(--ink); letter-spacing:-.01em;
+}
+.search input::placeholder{color:var(--ink-4)}
+.clear{
+  border:0; background:#EEF2F6; color:var(--ink-3); width:20px; height:20px; border-radius:50%;
+  font-size:12px; line-height:20px; text-align:center; padding:0; cursor:pointer; display:none; flex:0 0 auto;
+}
+.clear.on{display:block}
+.chips{
+  display:flex; gap:7px; overflow-x:auto; padding:9px 16px 2px; margin:0; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; list-style:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--ink-2);
+  font:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+  padding:7px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  transition:background .15s, color .15s, border-color .15s, transform .12s;
+}
+.chip:active{transform:scale(.97)}
+.chip .n{font-weight:600; opacity:.62; margin-left:3px; font-size:11.5px}
+.chip[aria-pressed="true"]{background:var(--mint); border-color:var(--mint); color:#fff}
+.chip[aria-pressed="true"] .n{opacity:.85}
+
+/* ---------- main ---------- */
+main{padding:0 16px}
+.meta{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 2px 10px}
+.meta .cnt{font-size:12.5px; color:var(--ink-3); font-weight:600; letter-spacing:-.01em}
+.meta .cnt b{color:var(--ink); font-weight:800}
+.meta .orig{font-size:12px; color:var(--mint); font-weight:700; display:inline-flex; align-items:center; gap:3px}
+
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+@media (min-width:520px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px} }
+@media (min-width:860px){ main{max-width:940px; margin:0 auto} .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+
+.card{
+  background:var(--card); border:1px solid var(--line-2); border-radius:var(--r); overflow:hidden;
+  display:flex; flex-direction:column; box-shadow:var(--shadow);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  -webkit-user-select:none; user-select:none;
+}
+.card:active{transform:scale(.985); box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.thumb{position:relative; aspect-ratio:1/1; background:var(--mint-soft); overflow:hidden}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease}
+.card:active .thumb img{transform:scale(1.02)}
+.thumb img.ph{object-fit:contain; padding:18%; background:linear-gradient(145deg,#EAF8F4,#F7FBFA)}
+.badge{
+  position:absolute; left:7px; top:7px; display:inline-flex; align-items:center; gap:4px;
+  background:rgba(255,255,255,.94); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  color:var(--ink-2); font-size:10px; font-weight:800; letter-spacing:-.01em;
+  padding:4px 7px; border-radius:999px; box-shadow:0 1px 3px rgba(15,23,42,.10); max-width:calc(100% - 14px);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.badge i{width:5px; height:5px; border-radius:50%; background:currentColor; flex:0 0 auto; font-style:normal}
+.disc{
+  position:absolute; right:7px; top:7px; background:#FEF2F2; color:#DC2626;
+  font-size:10.5px; font-weight:800; padding:3px 6px; border-radius:7px;
+  box-shadow:0 1px 3px rgba(15,23,42,.08); letter-spacing:-.02em;
+}
+.body{padding:9px 10px 11px; display:flex; flex-direction:column; gap:6px; flex:1}
+.name{
+  margin:0; font-size:12.5px; font-weight:650; line-height:1.34; color:var(--ink); letter-spacing:-.02em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.68em;
+}
+.price{display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; margin-top:auto}
+.price .now{font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.03em}
+.price .was{font-size:10.5px; color:var(--ink-4); text-decoration:line-through; font-weight:600}
+.price .none{font-size:11px; color:var(--ink-4); font-weight:600}
+.src{display:flex; align-items:center; justify-content:space-between; font-size:10px; color:var(--ink-4); font-weight:700; letter-spacing:-.01em; margin-top:1px}
+.src .go{color:var(--mint); font-weight:800}
+
+.empty{display:none; text-align:center; padding:48px 20px 56px; color:var(--ink-3)}
+.empty.on{display:block}
+.empty .ico{font-size:30px; margin-bottom:10px}
+.empty p{margin:0 0 14px; font-size:13.5px}
+.empty button{
+  border:1px solid var(--mint); background:#fff; color:var(--mint); font:inherit; font-size:12.5px; font-weight:800;
+  padding:9px 16px; border-radius:999px; cursor:pointer;
+}
+.notice{
+  margin:22px 0 4px; padding:12px 13px; background:#fff; border:1px solid var(--line-2); border-radius:14px;
+  font-size:11px; line-height:1.6; color:var(--ink-3); letter-spacing:-.01em;
+}
+.notice b{color:var(--ink-2); font-weight:800}
+
+/* ---------- footer ---------- */
+footer{margin:18px 16px 0; padding:20px 0 10px; border-top:1px solid var(--line)}
+footer .fh{display:flex; align-items:center; gap:7px; margin:0 0 11px; font-size:13px; font-weight:800; letter-spacing:-.02em}
+footer .fh .dot{width:6px; height:6px; border-radius:50%; background:var(--mint-2)}
+.chs{display:flex; flex-direction:column; gap:8px}
+.ch{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:#fff; border:1px solid var(--line-2); border-radius:13px; padding:12px 13px;
+  font-size:12.5px; font-weight:700; color:var(--ink-2); letter-spacing:-.02em;
+  box-shadow:0 1px 2px rgba(15,23,42,.03);
+}
+.ch .arr{color:var(--mint); font-weight:800; font-size:12px}
+.ch:active{background:var(--mint-soft-2)}
+.back{
+  margin-top:14px; display:flex; align-items:center; justify-content:center; gap:6px;
+  background:var(--ink); color:#fff; border-radius:14px; padding:14px; font-size:13px; font-weight:800;
+  letter-spacing:-.02em; box-shadow:0 8px 20px rgba(15,23,42,.16);
+}
+.back:active{opacity:.9}
+.copy{margin:16px 0 0; text-align:center; font-size:10.5px; color:var(--ink-4); line-height:1.7; letter-spacing:-.01em}
+.copy a{color:var(--ink-3); text-decoration:underline; text-underline-offset:2px; font-weight:700}
+.toast{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+  background:rgba(15,23,42,.92); color:#fff; font-size:12px; font-weight:700; padding:9px 15px; border-radius:999px;
+  opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c0-6.5 3.2-11.3 8.4-13.2-.7 7.2-4.1 11.1-8.4 13.2Z" fill="#fff" opacity=".95"/><path d="M12 21C8.1 15.4 5.3 11.6 3.6 5.1c5.9 1.6 8.4 6.4 8.4 15.9Z" fill="#fff" opacity=".72"/><path d="M12 21v-6.2" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h1>민트랩<span class="en">MyntLab</span></h1>
+      <p class="tagline">전자장비와 육아템을 소개합니다.</p>
+    </div>
+  </div>
+
+  <div class="stats"><span class="stat"><b>31</b>테크 장비</span><span class="stat"><b>5</b>아이폰 악세사리</span><span class="stat"><b>41</b>민트파파 육아템</span><span class="stat"><b>14</b>꼬미의 장바구니</span><span class="stat"><b>41</b>토스 핫딜</span></div>
+
+  <div class="disclosure" role="note" aria-label="대가성 고지">
+    <span class="di" aria-hidden="true">ℹ️</span>
+    <p><b>대가성 고지</b> — 이 페이지는 <b>쿠팡 파트너스</b> 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 토스쇼핑 상품은 토스 쉐어링크로 연결됩니다. <span class="src">(리틀리 원문: “쿠팡 파트너스를 통해 수수료를 받습니다”)</span></p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="searchwrap">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명·키워드 검색 (예: 케이스, 유산균)" aria-label="상품 검색">
+      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+  </div>
+  <nav class="chips" id="chips" aria-label="카테고리 필터"></nav>
+</div>
+
+<main>
+  <div class="meta">
+    <span class="cnt" id="count"></span>
+    <a class="orig" href="https://litt.ly/myntlab" target="_blank" rel="noopener noreferrer">원본 리틀리 ↗</a>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="empty" id="empty">
+    <div class="ico" aria-hidden="true">🔍</div>
+    <p>검색 결과가 없어요.<br>다른 키워드로 찾아보세요.</p>
+    <button type="button" id="reset">전체 상품 보기</button>
+  </div>
+
+  <section class="notice">
+    <b>안내</b> — 가격과 할인율은 리틀리 원본 페이지에 등록된 시점 기준이며, 실제 판매가·재고는 링크를 열었을 때 달라질 수 있습니다. 모든 상품 링크는 해당 판매처(쿠팡·네이버·토스쇼핑)로 이동합니다.
+  </section>
+</main>
+
+<footer>
+  <h2 class="fh"><span class="dot"></span>민트랩 채널</h2>
+  <div class="chs"><a class="ch" href="https://www.instagram.com/myntlab_official/" target="_blank" rel="noopener noreferrer"><span class="ch-t">📷 인스타그램 @myntlab_official</span><span class="arr">↗</span></a><a class="ch" href="https://blog.naver.com/myntlab" target="_blank" rel="noopener noreferrer"><span class="ch-t">💻MYNTLAB : 프리미엄 테크 리뷰 : 네이버 블로그</span><span class="arr">↗</span></a><a class="ch" href="https://blog.naver.com/mynt_papa" target="_blank" rel="noopener noreferrer"><span class="ch-t">🍼육아는 장비빨: 민트파파의 찐리뷰 : 네이버 블로그</span><span class="arr">↗</span></a><a class="ch" href="https://blog.naver.com/kavill" target="_blank" rel="noopener noreferrer"><span class="ch-t">🌱기록하는 애빠 : 네이버 블로그</span><span class="arr">↗</span></a></div>
+  <a class="back" href="../">← 비서실로 돌아가기</a>
+  <p class="copy">민트랩 추천템 모음 · 총 132개<br>원본 데이터: 리틀리 <a href="https://litt.ly/myntlab" target="_blank" rel="noopener noreferrer">litt.ly/myntlab</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"sections":[{"id":"tech","name":"테크 장비","emoji":"💻","color":"#0E7490"},{"id":"iphone","name":"아이폰 악세사리","emoji":"📱","color":"#475569"},{"id":"parenting","name":"민트파파 육아템","emoji":"🍼","color":"#0F766E"},{"id":"kkomi","name":"꼬미의 장바구니","emoji":"🛒","color":"#A16207"},{"id":"toss","name":"토스 핫딜","emoji":"📌","color":"#1D4ED8"}],"products":[{"t":"[BOSE] 보스 QC 울트라 헤드폰 2세대 드리프트우드 샌드","u":"https://naver.me/5kPcgARS","i":"https://cdn.litt.ly/images/GJ03lLoVQ459HckbeccQqlUruHbke15u?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"소니 WH-1000XM5(플래티넘 실버) 스터디 헤드폰","u":"https://naver.me/GGGZa5Uc","i":"https://cdn.litt.ly/images/Un8yoAnRftmMfsXU6peHI6WOVhyomeCb?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"타포 4K 8백만화소 초고화질 회전형 AI 스마트 홈 WiFi 카메라 실내용, Tapo C260, 1개","u":"https://link.coupang.com/a/ij7fizOrts","i":"https://image.coupangcdn.com/image/retail/images/2025/06/30/15/5/a158ea37-6c3a-4695-887a-a24f7ed18220.jpg","p":83400,"o":136900,"s":"tech","src":"쿠팡"},{"t":"삼성전자 갤럭시탭 S12 울트라 WiFi 512GB 그레이 SM-X940 학습용 사무용","u":"https://naver.me/GdTGwOXP","i":"https://cdn.litt.ly/images/1yrhG0R20JQZC3A7xGEfEoxpw8DmeMav?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"슈피겐 Qi2 3in1 15W 맥세이프 무선 충전기","u":"https://link.coupang.com/a/g8D9PNQM8G","i":"https://cdn.litt.ly/images/7R5w0thAmjbaYOUry6uBDmCwOyR2rmlf?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"링케 Qi2 3in1 맥세이프 마그네틱 무선 고속 충전 스탠드","u":"https://link.coupang.com/a/g8D6hi6mqG","i":"https://cdn.litt.ly/images/ktHFq9p9IdQ4a9sNuNp6AuTraItp0Vpr?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"벨킨 부스트업 프로 Qi2 15W 3in1 마그네틱 무선 충전 스탠드 WIZ023kr","u":"https://link.coupang.com/a/g8DVS1DtNA","i":"https://cdn.litt.ly/images/zQj9f5rvKTMXVEVZbQIvZOZMdEbfXRAK?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"벨킨 울트라차지 3in1 Qi2 25W 모듈형 초고속 무선 충전 독 WIZ052krSA","u":"https://link.coupang.com/a/g8DSQqS8HY","i":"https://cdn.litt.ly/images/sC1HZH0S5AXZpxp6U1iluJfZiflwUdHE?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"아트뮤 PD 3.2 65W AVS GaN 접지 초고속 충전기 GB651","u":"https://link.coupang.com/a/g8C6KFxz7A","i":"https://cdn.litt.ly/images/DB0qqBhuNM8v4XdST2Y9ubW3NFxQHTm0?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"신지모루 O PD 65W GaN 3포트 초고속 접지 충전기","u":"https://link.coupang.com/a/g8C2gM6yjI","i":"https://cdn.litt.ly/images/akji7syHkCc35cPmWJh9SYGdx6xvOm6s?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"벨킨 부스트업 듀얼 USB C PD 3 40W 고속 충전기 WCB006","u":"https://link.coupang.com/a/g8C0OCaWoC","i":"https://cdn.litt.ly/images/UyPAeSGYTcbSNdbbRMIIOgpevIFPgGNg?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"Apple 브랜드샵 Apple 35W 듀얼 USB-C 포트 전원 어댑터 MW2K3KH/A","u":"https://link.coupang.com/a/g8CXgC2UxM","i":"https://cdn.litt.ly/images/Xj4Wky1PsQUc51Cpzhw4V6HGt3Dy9AHU?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"슈피겐 울트라 하이브리드 옵틱S 맥핏 맥세이프 휴대폰 케이스 ACS119","u":"https://link.coupang.com/a/g5ZTKMxkK4","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/116495416169912-6031e801-c454-42c3-8bbe-9ff1b1466780.jpg","p":37530,"o":38900,"s":"tech","src":"쿠팡"},{"t":"벨킨 쉐어포스 마그네틱 휴대폰 케이스 MSA065qcCL","u":"https://link.coupang.com/a/g5ZX6WFU4W","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/08/22/9/9/6accea8d-afef-464c-b2a3-b4ecc5248639.jpg","p":21560,"o":37900,"s":"tech","src":"쿠팡"},{"t":"Apple 정품 아이폰 맥세이프 테크우븐 케이스","u":"https://link.coupang.com/a/g5ZZDDHbs4","i":"https://cdn.litt.ly/images/zDkQVpxxg5nPMVq2133OhyYorWNRi9yk?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"토라스 Ostand O3 Hue 360도 회전식 링스탠드 마그네틱 군사급 휴대폰 케이스","u":"https://link.coupang.com/a/g5ZVM2MoDt","i":"https://cdn.litt.ly/images/20g3cV3qCbvO7jfQF98C2XHN1KqFZtUo?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"Apple 애플펜슬 프로","u":"https://link.coupang.com/a/gtmQuoiZcy","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/7a65/fa897b1f927e6742d8a68adcab59725aa439f07836f2be9dc113ca5ab332.jpg","p":155090,"o":195000,"s":"tech","src":"쿠팡"},{"t":"Apple 2026 아이패드 에어 11(M4 모델) 256 WIFI","u":"https://link.coupang.com/a/gtmEfJltXE","i":"https://cdn.litt.ly/images/XjzuhPvDlFVxPWnS1dz1T4PfqqcEPvXC?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"쿠팡"},{"t":"Apple 2026 아이패드 에어 11(M4 모델)","u":"https://link.coupang.com/a/gtlFShIV2q","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/03/03/3/4/6217a9c3-7950-47d9-83e1-b401317c123f.jpg","p":1020000,"o":1249000,"s":"tech","src":"쿠팡"},{"t":"칠키 풀알루미늄 WS Silent Linear축 유무선 기계식 키보드","u":"https://link.coupang.com/a/gi7kgg7aH6","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/07/31/15/8/133c9f51-6843-4f40-80b8-d3e3090962c7.jpg","p":278500,"o":279000,"s":"tech","src":"쿠팡"},{"t":"COX VIA 알루미늄 3모드 유무선 기계식 키보드","u":"https://link.coupang.com/a/gi7ei2skkC","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2025/09/26/15/2/9d62bc96-3762-434b-9123-7c8d420da3d6.jpg","p":84000,"o":139000,"s":"tech","src":"쿠팡"},{"t":"무란왕 무설탕 12가지맛 비타민C 민트 미니 캔디, 800g, 1개","u":"https://link.coupang.com/a/f3fKONC0DA","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/93640918574944-5a0fcb46-ee00-4846-b7a0-d408609f0400.jpg","p":null,"o":10800,"s":"tech","src":"쿠팡"},{"t":"바자르 이불 냉감 시즈닝 소프트 양면 여름 차렵이불 SS","u":"https://naver.me/5Z1kwYXq","i":"https://cdn.litt.ly/images/PmzZz0EHW6Oy64ytDlcot10Y2MptiApG?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"[국내정품] PMO Aurora80 오로라80 풀 알루미늄 기계식 키보드 블랙, 강화유리/PC보강판/HMX 청죽축","u":"https://naver.me/FpwW16YF","i":"https://cdn.litt.ly/images/6uEmk8SvmJyft9d2HKQwieakiuW4GGRp?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"씽크웨이 TV108 유무선 기계식 키보드 풀배열 108키 소이 밀크, 저소음 딥씨 프로","u":"https://naver.me/574AXIqh","i":"https://cdn.litt.ly/images/aCuXREYc3Nu08uQa2vXHl3SNy1BidEVW?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"SPM PL108W 아라 풀배열 유무선 사무용 기계식키보드 베이지, 저소음 새벽축 택타일","u":"https://naver.me/GT4DOrqa","i":"https://cdn.litt.ly/images/w58LzKZZrMw4bQsM4ZOt3vHfPUQXsN8J?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"노트북충전기 110W LG 삼성 맥북 프로 접지 접지형 C타입 어댑터 LG그램","u":"https://naver.me/xLN2aAd7","i":"https://cdn.litt.ly/images/WXjc53a8kWsTyvcDCH14YDajzjryCjcy?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"한경희 13L 제습기 원룸 가정용 저소음 베란다 습기제거","u":"https://naver.me/GzdaePZu","i":"https://cdn.litt.ly/images/QW0XKAgFXOQMwyPmsj5XjKEOt0mCDcqP?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"[LG 나노IPS 패널] 인터픽셀 IPQ2744 나노 IPS QHD 165Hz 화이트 피벗 게이밍 68~69cm(27인치), 무결점","u":"https://naver.me/xiLUedQP","i":"https://cdn.litt.ly/images/OC1jm9ghDWyjKk8Yl22rPN3WQwUTmkDB?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"게이밍기어 샵 [국내정발] 레이저 바실리스크 V3 PRO 35K 무선마우스 팬텀 그린","u":"https://naver.me/Grg71k2M","i":"https://cdn.litt.ly/images/C8oJG1M8ro7gIknsVq9CPGC64EyUAn9n?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"tech","src":"네이버"},{"t":"[쿠팡]📶ASUS ROG GT-BE98","u":"https://link.coupang.com/a/fzkDzoJP3I","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/84235446130044-de8220f7-3ca7-46ed-8ef5-f806f6321954.jpg","p":938490,"o":938490,"s":"tech","src":"쿠팡"},{"t":"5세컨즈 러버코팅 힌지보호 핑거링 하드 케이스","u":"https://link.coupang.com/a/huRcNXZsDA","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/84fd/58089bf54fd9ccff8988ba181298d05da8989e4422e2d0ae71c1e5bf7e5e.jpg","p":18900,"o":18900,"s":"iphone","src":"쿠팡"},{"t":"크레앙 마그네틱힌지 맥세이프 로테이팅링 글라스 휴대폰 케이스","u":"https://link.coupang.com/a/huQ5fFqIwu","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/09/18/10/5/e9a96d50-6511-4277-ab99-380e38cd6fb9.jpg","p":29800,"o":34900,"s":"iphone","src":"쿠팡"},{"t":"5세컨즈 제로 마그넷 맥세이프 호환 360도 회전 거치대 후면 케이스","u":"https://link.coupang.com/a/huQ1ncC9HU","i":"https://cdn.litt.ly/images/gyju5ba2BAUBp2Y2Bc17867iX33bvNGs?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"iphone","src":"쿠팡"},{"t":"엘라고 맥세이프 클리어 휴대폰 케이스","u":"https://link.coupang.com/a/huQWlRu6Vg","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/606027758637447-b30be7c6-0808-4b1f-8474-b07be1394dba.jpg","p":26900,"o":41000,"s":"iphone","src":"쿠팡"},{"t":"슈피겐 에어핏 프로 맥핏 맥세이프 휴대폰 케이스 ACS11694","u":"https://link.coupang.com/a/huQU2IBXa0","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/21970375898303-e71b4b1c-78eb-4c2e-bca0-34698a3bf4f4.jpg","p":45840,"o":68000,"s":"iphone","src":"쿠팡"},{"t":"에어메이드 가열 살균 4L 복합식 가습기 미니 아쿠아마린 7000","u":"https://link.coupang.com/a/i4vyYHL71w","i":"https://cdn.litt.ly/images/bCO4ECTeLLgnVuXZCA9jFVXHnDM0xlYQ?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"나비타 물놀이 물레방아 낚시 워터테이블 세트","u":"https://link.coupang.com/a/ip44FFbd1x","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/06/18/11/8/6890bf22-fb05-4350-b7b8-420ecec0f2c2.jpg","p":56260,"o":109000,"s":"parenting","src":"쿠팡"},{"t":"마이리틀타이거 카페리 + 미니카 4p 목욕놀이완구 세트, 혼합색상, 1세트","u":"https://link.coupang.com/a/ip40OhEA2e","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/5032764131974682-d10419db-d665-4a5e-bcf3-87006df99126.jpg","p":19900,"o":null,"s":"parenting","src":"쿠팡"},{"t":"먼치킨 아동용 컵쌓기 목욕놀이완구, 혼합색상, 1개","u":"https://link.coupang.com/a/ip4WbshfYi","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2025/03/31/10/4/eb1aa816-5e00-43ea-9cad-5fcf165a846c.jpg","p":10900,"o":null,"s":"parenting","src":"쿠팡"},{"t":"브랜든 아우터 압축 파우치 M+L 세트","u":"https://naver.me/5bCs7ZUU","i":"https://cdn.litt.ly/images/LOYXPUemhvm5PB4QeucFD5zCfSf70yoh?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"하우스윗 노즈스윗 스테로이드 없는 비강 스프레이, 1개","u":"https://link.coupang.com/a/htdIHsusMK","i":"https://cdn.litt.ly/images/LbeWq9JScyupjtRxKXiImy29y6mYJr1V?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"[스테로이드 없는] 코에픽 노즈베리어 비강 보호 코 알레르기 비염 코막힘 나잘 스프레이 20ml, 1개","u":"https://naver.me/Fka3kC0I","i":"https://cdn.litt.ly/images/Gfo664e6lFvAfS7SezFhEf7BHsN3wT5z?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"메디케이알 메디앙 프렌즈 새부리형 어린이 아기 유아마스크 소형 우주세상 50매","u":"https://naver.me/FwGivDlt","i":"https://cdn.litt.ly/images/CUC5LXa7I9TBccewjl4HafSUhRnOsCLi?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"케어팟 안전한 저온가열 자동살균 대용량 신생아 아기 스텐 큐브 가습기 X50V","u":"https://naver.me/GkI31WX2","i":"https://cdn.litt.ly/images/crWUjSAT1UczWQSLEmjSlwFRNKnjGYP2?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"코멧 두꺼운 이사박스 3T 3호~7호 5개입","u":"https://link.coupang.com/a/g5h9VflrKS","i":"https://cdn.litt.ly/images/cUJ9jdGuu6OgJcokvv1ABDHJVB55UYam?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"꼬꼬마슈 다이노 레인코트 공룡우비","u":"https://link.coupang.com/a/gzR1X3Os1s","i":"https://cdn.litt.ly/images/vZlAdC7CKnhx6aNtFigbiYTFrqyd2aGX?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"스포디노 아동용 레인부츠","u":"https://link.coupang.com/a/gzRSMkBCuW","i":"https://cdn.litt.ly/images/mL9Vd0oR4w0P4zqn6m4pwaXw49FXWLOn?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"에스케이아이앤디 여아용 투명 딸기 돔형 우산","u":"https://link.coupang.com/a/gzRLWouQjQ","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6547/e12dfcd670a09aacb040a50c25ec8bb4e79b1f47a556e45a00f9b360f4fb.jpg","p":12500,"o":15500,"s":"parenting","src":"쿠팡"},{"t":"키즈스퀘어 아동용 투명 돔형 우산 토끼","u":"https://link.coupang.com/a/gzRCjg1OIm","i":"https://cdn.litt.ly/images/CYXbBOx0E0xSj0vtw7do8OIYuV58pUsc?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"Apple 정품 매직 키보드 iPad Air(M4 모델)용","u":"https://link.coupang.com/a/gzRsa59LGe","i":"https://cdn.litt.ly/images/XHjC2fgQeOHb8Ra9X9MRBBaMTpRFZXZC?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"지니비 리얼컬러 AR 초고화질 무반사 태블릿PC 액정보호필름 세트","u":"https://link.coupang.com/a/gzRoCzxikC","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/8816567726433-3e352ef2-b43d-46d4-9989-698e3d1128e1.jpg","p":17400,"o":27900,"s":"parenting","src":"쿠팡"},{"t":"키즈텐 4중기능성 프로바이오틱스 유산균 딸기요거트맛 30p, 150g, 2개","u":"https://link.coupang.com/a/gn0lBMYQaO","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/63928b34-6851-4719-a750-664fb162bcf118374125351986171623.png","p":66600,"o":66600,"s":"parenting","src":"쿠팡"},{"t":"연세 키즈텐 유산균 딸기요거트맛 100억 어린이 유아 초등학생 4중기능성 30포, 4개","u":"https://naver.me/5K6nEnrW","i":"https://cdn.litt.ly/images/LJK1oF2IWVzoB0YGrCewVMN2R0SOxQ6L?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"키즈텐 유산균, 150g, 1개","u":"https://link.coupang.com/a/gnYZe0EDXE","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/326364673898159-72e8c648-5f8f-4613-ab9c-dba94ee2e914.jpg","p":33000,"o":35150,"s":"parenting","src":"쿠팡"},{"t":"[노시부코리아] 노시부 프로 전동식 의료용 아기 콧물흡입기","u":"https://link.coupang.com/a/gnYaHcteoK","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/dbb0/9a2a31ea0ff8dbf9508f19c8d897079ebc53fc4b6fa095acd4c8f6199dee.jpeg","p":297600,"o":304500,"s":"parenting","src":"쿠팡"},{"t":"미쉐린타이어 CROSSCLIMATE 3 225/55R18 102V 방문설치, 출장장착, 1개","u":"https://link.coupang.com/a/gnW8cAjxRI","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/05/28/14/5/60d08803-53bc-48be-a64f-0951627069cc.jpg","p":227460,"o":297000,"s":"parenting","src":"쿠팡"},{"t":"피렐리타이어 SC-MS 225/55R18 98H, 출장장착, 4개","u":"https://link.coupang.com/a/gi5Ui8G87g","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/180269589504993-a639919a-776b-4f3c-9fac-d8bce0121208.jpg","p":573890,"o":573890,"s":"parenting","src":"쿠팡"},{"t":"편강율 키즈 앤 베이비 촉촉 선크림 SPF50+ PA++++, 75ml, 2개","u":"https://link.coupang.com/a/f8YQPYlcWW","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/296331449749018-62b814f1-247a-4993-8fc8-8e3e714bc37b.jpg","p":19900,"o":40000,"s":"parenting","src":"쿠팡"},{"t":"그린핑거 물놀이 유아 선크림 워터프루프 SPF50+ PA++++, 50ml, 1개","u":"https://link.coupang.com/a/f8YEetrszc","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/d5ce/25dfbf5a5abc269c54fafcf284c7b0ab6539b58158caa15ebb15f58961cd.jpg","p":10900,"o":16900,"s":"parenting","src":"쿠팡"},{"t":"보타니컬테라피 키즈 워셔블 썬크림 SPF50+ PA++++, 60ml, 1개","u":"https://link.coupang.com/a/f8YzfMFvpc","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/372435521891050-b2d55891-1ab8-4af3-ba81-bad3e03d56ae.jpg","p":12350,"o":20000,"s":"parenting","src":"쿠팡"},{"t":"퓨어루 무기자차 썬크림 아기 어린이 물놀이 저자극 선크림 SPF50+ 50ml,=","u":"https://naver.me/xaT76Cr6","i":"https://cdn.litt.ly/images/7FYMr6ZF9JViJrXeexnLKhJv0Yo7n5FW?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"오가닉그라운드 유기농 선크림 논나노 무기자차 선크림 50ml SPF50+ PA++++","u":"https://naver.me/xiL1r87H","i":"https://cdn.litt.ly/images/D0jErs5tcFMPiQevpWqQ3iTBE5tzsrG5?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"모두안 쌀PDRN 아기 엄마 선크림 워셔블 돌아기 신생아 베이비 아이 주니어 초등학생","u":"https://naver.me/G7NXTxFw","i":"https://cdn.litt.ly/images/I7AzJo2pwy6UXA3b1s4fhZxb3tvqroyt?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"베이스알파에센셜 스킨핏 아쿠아 슈즈","u":"https://link.coupang.com/a/f4Mk1TmLT2","i":"https://cdn.litt.ly/images/e44VUKprFfDvayAVgIrP0xnKeSKn8R37?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"쿠팡"},{"t":"네이버 브랜드 커넥트썸쓰 어린이 구명조끼 초등학생 유아 주니어 아동 힙쉴드 부력보조복 50kg","u":"https://naver.me/GmpzCjup","i":"https://cdn.litt.ly/images/Ki62VcDI7BNLOgYaLeHDu2uBMKyCXZtV?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"베이비앙 국내산 무형광 여름용 방수 배변훈련팬티 배변팬츠 첫 아기 유아팬티","u":"https://naver.me/xoGcNgI9","i":"https://cdn.litt.ly/images/vcvUaHElsBAXzhV2MImrqHXefPPtU6K0?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"그린핑거 야외놀이 쿨링 선스프레이 포차코 에디션","u":"https://naver.me/G6RLNxyw","i":"https://cdn.litt.ly/images/Nfhj1a0XmmQ3KfT8BrJiYTRgaEne17Jo?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"모기기피제 퇴치제 무무스가드 플러스액 임산부 천연 이카리딘 편의점 60ml","u":"https://naver.me/xZK89AZX","i":"https://cdn.litt.ly/images/1JE8ghWIMkvWOAlPMPf9J5euWSKl5Hub?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"아가드 아기 벌레물림 소독제 바르는 모기약 쿨링 에이드프로 벤잘코늄염화물 오렌지향 50ml 볼타입","u":"https://naver.me/FvT0aHIi","i":"https://cdn.litt.ly/images/SjT83kAjmegYrgMHJnhEvn3J1pLSAr28?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"둠벅온라인스토어 브랜드 스토어 둠벅 모기패치 썸머패치 아기 유아 벌레 물렸을때 물린데 밴드 스티커 국산 모스킨즈 36매","u":"https://naver.me/xzHh6SqH","i":"https://cdn.litt.ly/images/40qxxXnN7q55TvjM5pt3a2RwEIHIRg4j?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"위드잇 유기농 까망볼 12g + 야채볼 42g + 한우 소고기볼 48g, 1세트 무첨가","u":"https://naver.me/FjmwIASG","i":"https://cdn.litt.ly/images/vFOUs6HCBt6PNy91sWkIiFSXNItPv27f?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"parenting","src":"네이버"},{"t":"[쿠팡]요리여왕 스틱육수 가루육수 해물가루, 120g, 1개","u":"https://link.coupang.com/a/fzkihsgsFM","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/8486228d-9bba-482f-8cc4-4c29151ac1ac_fixing_v2.png","p":11260,"o":15000,"s":"parenting","src":"쿠팡"},{"t":"[쿠팡]요리여왕 스틱육수 가루육수 한우가루, 120g, 1개","u":"https://link.coupang.com/a/fzkbV4469Y","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/ae4f9e3c-275f-497e-bfe5-02125869bf1f_fixing_v2.png","p":13200,"o":15000,"s":"parenting","src":"쿠팡"},{"t":"[쿠팡]요리여왕 스틱육수 가루육수 야채가루, 120g, 1개","u":"https://link.coupang.com/a/fzkaPpRekm","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/72a765cf-28a2-46d3-88e2-cb0c76c8288d_fixing_v2.png","p":11820,"o":15000,"s":"parenting","src":"쿠팡"},{"t":"에이카랩스 어린이 유아 아기 코뿔소 치약 (청포도향1000ppm 1개+사과향1450ppm 1개 혼합)🪥","u":"https://link.coupang.com/a/fzjnEDLuPA","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/a2865f63-d7ae-488f-98e4-594452976560_fixing_v2_gemini_image_fixing.png","p":15100,"o":20000,"s":"parenting","src":"쿠팡"},{"t":"그린핑거 마이키즈 시나모롤 셀프 스탠딩 초극세모 유아용 칫솔 2단계 12p + 칫솔캡 3p 세트","u":"https://link.coupang.com/a/fzjia1V5tQ","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/478e/18c24f476fa0a19343206113cce77f374586e80df1b5d09415f7ce8f25ff.jpg","p":13900,"o":35900,"s":"parenting","src":"쿠팡"},{"t":"포르멕비피 스패드코리아 바질페스토","u":"https://link.coupang.com/a/iNPCTUEEOi","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/e6ahwy0k/349544f31f9040a389046b86629e0765.jpg","p":22750,"o":23750,"s":"kkomi","src":"쿠팡"},{"t":"무항생제 신선 특란 1.8kg, 30구, 1개","u":"https://link.coupang.com/a/iNPz9VmJ88","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2112471654513094-f3bc0aeb-bec9-4528-8c5a-505e33d96d6d.jpg","p":null,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"신라명과 수제 핫도그용빵 (냉동)","u":"https://link.coupang.com/a/iNPwEx6NsO","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/100067697348005-107ebafe-843e-4487-bc47-dfaa400383f7.jpg","p":21810,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"삼립 밀배아발효 샌드위치 식빵, 790g, 6개","u":"https://link.coupang.com/a/iNLR49EUaO","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/696192354427517-bf338065-66de-4ebe-8ae6-c48d20d0543c.jpg","p":18920,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"국내산 청상추, 1kg, 1개","u":"https://link.coupang.com/a/iNLOWUxV8u","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/273448630691188-aa1c51fa-e726-4a77-bea4-f466c3144f21.jpg","p":8980,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"프릴아이스, 200g, 6개","u":"https://link.coupang.com/a/iL59pc4dSm","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/dc6cab05-f2a6-481b-966f-3b9dba519f271489666832982630825.png","p":10730,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"미닛메이드 조이 오렌지, 195ml, 32개","u":"https://link.coupang.com/a/iL56yhRplc","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/10/24/17/5/56b00b68-1b4d-4548-90a1-dc284bbfe760.jpg","p":10900,"o":19500,"s":"kkomi","src":"쿠팡"},{"t":"샐러드미인 단호박샐러드, 1.2kg, 2개","u":"https://link.coupang.com/a/iL51QCasE0","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/1322051988928064-0892817d-2072-494c-bee0-1290ea9a7aa1.jpg","p":15190,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"삼립 밀배아발효 샌드위치 식빵, 790g, 3개","u":"https://link.coupang.com/a/iL5V2rnt36","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/19469628921356-fd5effd0-d38b-48c7-a47c-dbdd0685c845.jpg","p":10150,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"하루꿈 홈바 바 테이블 긴 슬림 인더스트리얼 프레임 높은 책상 휴게실 카페 바테이블 식탁","u":"https://link.coupang.com/a/iKIeUfHYc0","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/9293/bc17026526a8870b17cf94fcf3eec2a8fd8fafa8c5741dbd15c24626b77d.png","p":58950,"o":75940,"s":"kkomi","src":"쿠팡"},{"t":"[무농약 프릴아이스] 유럽상추 유러피안샐러드 샐러드야채 샐러드채소 쌈채소 샐리의식탁, 1kg, 1개","u":"https://link.coupang.com/a/iKjyh9ZgiG","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/1159/a540c32403307c8121834574216863974b3ef8e0e88ba08fb0fb7367520e.jpg","p":10400,"o":16000,"s":"kkomi","src":"쿠팡"},{"t":"피움 무농약 인증 유러피안 샐러드 꾸러미, 1kg, 1개","u":"https://link.coupang.com/a/iKjpKrxKEu","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/16188966161103-4a9a7d71-74af-47e7-95aa-f3a876e956a7.jpg","p":7980,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"국내산 포기상추, 1kg, 1개","u":"https://link.coupang.com/a/iKjgGPj6Ci","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/70564597864184-7502467c-eead-4e9d-aa98-3bcffc7b6999.jpg","p":7980,"o":null,"s":"kkomi","src":"쿠팡"},{"t":"오브민 LPM 1000 공간활용 철제 접이식 스틸 책상 식탁 테이블","u":"https://link.coupang.com/a/iKi9dhiJEH","i":"https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/928281491255508-cff38fb9-49b2-4013-975a-603e2fb3299b.jpg","p":34890,"o":50000,"s":"kkomi","src":"쿠팡"},{"t":"빵소빵소 회오리핫도그, 90g, 10개","u":"https://toss.im/_m/3xkWOTZb","i":"https://shopping.toss.im/live/temp/2026-05-13/c17bd1e3-b45a-4579-8387-626929b4f767.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"찡오랑 어포랑 튀각, 250g, 2봉","u":"https://toss.im/_m/x24dwju4","i":"https://shopping.toss.im/cd7/live/product/814130895/cd791678-a91e-4677-a663-33c1c6b516d8.jpg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"푸드앳홈 야채핫바 400g 1팩 + 문어핫바 400g 1팩, 2팩","u":"https://toss.im/_m/HFVBDite","i":"https://shopping.toss.im/live/taca/ai/ZWM5YjU4/ZkQ2VERJN0YrekZ0eHZNR0ZOblR3eWJQU2VPM0dtMDEwa3k5bkMxb2RyQT0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"베니하루카 꿀고구마, 비세척, 특상 (100~300g), 3kg, 1박스","u":"https://toss.im/_m/tGCHveWq","i":"https://shopping.toss.im/live/taca/ai/YjY5OTQ1/QUxSbUQ4bHlNY0FBZ1pzY0REVWd3R3dLK1orR0ZCQ2dKLzkwQUFFT2IvUDc.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"백옥콘 강냉이, 1.4kg, 1개","u":"https://toss.im/_m/7P6CBxc8","i":"https://shopping.toss.im/live/taca/ai/YTAxMDhk/QUoyRVBNVWFwMHFqd3FMUm1OV2N3SzJDTElNdGswTWt4MVJpNC8valBYSU4.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"가쯔 프리미엄 대용량 욕실청소 변기세정제, 50g, 40개, 1박스","u":"https://toss.im/_m/BJPyLIId","i":"https://shopping.toss.im/live/taca/ai/MTcxMDI0/QUlXczYyZVptVHpKY25ia3JPUnNpZEdNNU1ac2FjUm1aTFd0RXJWYWxNdGI.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"페페브루노 엑스트라버진 올리브 오일, 1L, 1개","u":"https://toss.im/_m/T1plEMRe","i":"https://shopping.toss.im/live/taca/ai/ZjllOWU2/QUpmRE85aG9IZVFubC9BYnlYQVA1TFR2K0p0TEVBTmt0T3ZzdTB1VlVIeTA.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"바른 돼지국밥, 500g, 5개","u":"https://toss.im/_m/TwNRu9Pf","i":"https://shopping.toss.im/live/temp/2026-06-15/fc748c01-e1e5-4ced-899e-85bb69ecf463.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"갓튀겨나온 곱빼기 한돈 왕떡갈비, 160g, 5봉","u":"https://toss.im/_m/T61uvayD","i":"https://shopping.toss.im/955d5c28-ce13-4baa-9f0a-f06de476fcc0.jpg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"참도깨비 어묵장인 박경도 한끼어묵탕, 220g, 5봉","u":"https://toss.im/_m/Hiqo9nkB","i":"https://shopping.toss.im/live/taca/ai/OWQ1NzI1/VGFNM1NiU0R5NmJXeXlzVFcweWNVcTA0YUZYMDhGaG9JMVBBdEwwSzRKVT0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"수뜰리에 소프트 섬유유연제 비누향, 2.5L, 4개","u":"https://toss.im/_m/XPJDtzOa","i":"https://shopping.toss.im/live/temp/2026-08-10/1e4fe51d-5eff-40b9-82e5-057e3a8529d9.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"애슐리 베이컨 투움바 빠네 파스타, 600g, 1개 + 애슐리 부채살 스테이크, 200g, 1개","u":"https://toss.im/_m/1yrRIA9c","i":"https://shopping.toss.im/live/taca/ai/v2/NDFjNWE0/RmttelRPcjRoZWo1ZUxVck0ydFVmR1RhVnRqZFBIeTBRLzJqSTZDWEFVVT0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"리벤스 로얄플러스 물티슈, 캡형, 70매, 10팩","u":"https://toss.im/_m/xrtyPLvs","i":"https://shopping.toss.im/live/taca/ai/ZDdjNzBj/TDJXKys3VE9kLy9hM3YrL3l0UC96NkY3M3Y0M0lXbjdKNkcyODFyVS8rMD0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"미러리스 삼각대 무선 블루투스 셀카봉, LC-ORS04, 화이트, 1개","u":"https://toss.im/_m/fW91MyKo","i":"https://shopping.toss.im/live/taca/ai/NGUxNGE2/VTg2bEU3VXpTdFpidTZWVWxMSDdSTzFQVXFsSzlKZXBsV3poMCtzRExSWT0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"ATK GEAR YOGO 75 PRO 유무선 로우프로파일 VIA 키보드, 저소음 딥씨축, 실버 화이트, 1개","u":"https://toss.im/_m/rcZXwDID","i":"https://shopping.toss.im/live/taca/ai/v2/N2IwZDA4/QUpuc3ZNNW1iSm1UbTJ4TTA1czh5VE5qTEUyVFR6eG1iRWtrN2N4SkpKTnM.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"신지글래스 사생활 보호 9H 고경도 강화유리 필름, 클리어, 아이폰16프로, 2매","u":"https://toss.im/_m/Xyq88gh2","i":"https://shopping.toss.im/live/taca/ai/ZjcxYTMz/QU9ZdVY3Ym90ZjlFTlg1ZW92OVZzRXhWMXZxL3J5QUJkMWdncjdzQlZkRkE.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"신지모루 슬림 포켓 방수팩, IPX8, 4중잠금, 화이트, 1개","u":"https://toss.im/_m/NsTbqSHt","i":"https://shopping.toss.im/live/temp/2025-08-25/fc7c812b-25ed-4fcc-99ff-cbc77238fa5c.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"모락 시뮬러 S2 접이식 메탈 노트북 거치대, 1개","u":"https://toss.im/_m/tbaeK1Nj","i":"https://shopping.toss.im/live/temp/2026-08-13/1a9f1a40-76bf-488e-ba58-5313665ddd36.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"다반사 동결건조 딸기홀, 100g, 1봉","u":"https://toss.im/_m/Rrm4oYk8","i":"https://shopping.toss.im/live/taca/ai/v2/ZjkxNzhl/TmFmTTVuT3prbTdIRytScHpNc3luanRrMVptMXJHem1kNHpuT1JwMDIyYz0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"나랑드사이다 제로 파인애플, 345ml, 24개","u":"https://toss.im/_m/XQsx7SmD","i":"https://shopping.toss.im/live/taca/ai/YmE3ZGYx/SlkvWVJuT3pOYW0rZW1LV1RNU05Tek03T3J6cXMzWGVuVXlPWTJYQWRadz0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"배스킨라빈스 베리베리 스트로베리 우유 190ml, 48개","u":"https://toss.im/_m/LGS70Pc1","i":"https://shopping.toss.im/live/temp/2026-06-29/1720fbab-afc0-4382-82b9-46a115416af3.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"삼육김 들기름으로 구운 광천김 도시락김, 4g, 32봉","u":"https://toss.im/_m/hDH8bXmr","i":"https://shopping.toss.im/live/temp/2025-08-29/3b818ca8-f73c-4576-b52c-682d48a475f6.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"아쿠아시스 스파클링 워터 레몬, 500ml, 20개","u":"https://toss.im/_m/7LCdo5ve","i":"https://shopping.toss.im/live/taca/ai/v2/NzA1ODBj/SmJtVFZyc3Jld2M5TGU2UXl0aUQrZ0g4YmFUOFJLeEZiRVFrcVZxVTI5dz0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"메르헨트 퍼퓸 대용량 바디워시, 피치블라썸향, 1L, 2개","u":"https://toss.im/_m/B5zz5c12","i":"https://shopping.toss.im/live/temp/2026-06-17/917781d0-9f69-4ac5-9a43-e79b0ec65aa3.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"정말싫다 모기 기피제, 500ml, 1개","u":"https://toss.im/_m/PEnMksEC","i":"https://shopping.toss.im/live/taca/ai/NTc0OWJh/SGg0K25QRGg4R01QQmdlYzhQbjQ0WThlOGhzOHhRZjhnSHI0QTMrRkIvdz0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"피지오겔 DMT 썬스크린 어드밴스드, 30ml, 1개 + 피지오겔 크림, 10ml, 1개","u":"https://toss.im/_m/NRrO9ze2","i":"https://shopping.toss.im/live/taca/ai/NzYwYzVh/RDRQYlhQaXBIeXNPVkdDNThlYWFWSjBaQis5dTAvQTVzR3hQMHg5QXNHdz0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"동구밭 스칼프 밸런싱 샴푸바, 지성용, 95g, 1개","u":"https://toss.im/_m/3sgqZeDi","i":"https://shopping.toss.im/live/taca/ai/ZDIxMDlm/ZTFsTGJlc25yYVNkNXBTV1VwVmEyK3RZclVtY2E3V2xjcVhtaEs5VVcxTT0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"플리다스 코지 반려동물 백팩 이동가방, 반려견 반려묘, 스카이블루, M, 1개","u":"https://toss.im/_m/flTR7w5v","i":"https://shopping.toss.im/live/temp/2026-06-17/8eabbe5c-78c1-40a9-8d18-f788c95f9148.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"플리다스 디럭스 분리형 원터치 펫 유모차, 쿨그레이, 1개","u":"https://toss.im/_m/9BUwHXW","i":"https://shopping.toss.im/live/taca/ai/ZjgwZTEx/QUtZWnZLblJxMVpXclhiTEoxSzBwYTJ0U1Q1U3MyZktzVjdTYVV6M3RKYlQ.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"마농 맥세이프 LED 올인원 큐브 고속 무선충전기, 애플전용, 퍼플, 1개","u":"https://toss.im/_m/9sfJ0Fq3","i":"https://shopping.toss.im/live/taca/ai/MTg2ZmU4/SFJrdzVqSnpNdWFjNFptUDhZL3NqT2JHVG5OWWNxTTVqemt6bWRLUXpPWT0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"펩시 아이스 쿨링 미니 선풍기, 블루, 1개","u":"https://toss.im/_m/Pj6HFt3v","i":"https://shopping.toss.im/live/taca/ai/YjQwYTFh/SHJCSlZ0dGI3VUo1OTMweGp3U3RoVEF5UEN1QXhxSmI5WHFoNzUveG8vaz0.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"게토레이 레몬, 300ml, 24개","u":"https://toss.im/_m/PE5KhEDi","i":"https://shopping.toss.im/live/taca/ai/v2/YjZmZGE1/QU94c1EyTUhvN3ljK2h4anc0WGpqblIrSERHTGcrVE9kR3g3TVl1VGxNNTI.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"농심 신신안너짜, 신라면 10입 + 안성탕면 5입 + 너구리 5입 + 짜파게티 5입, 1박스","u":"https://toss.im/_m/TZKD8ES4","i":"https://shopping.toss.im/live/taca/ai/v2/OGM3NGNh/QU4wcjB0SHR1WHNtS2RuYmJiT2IwdHZDUmowdGJrYmxrNXVScmJKbzJGSnM.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"해피달링 리플랜 샤워호스, 리플랜 민트, 2m, 1개","u":"https://toss.im/_m/Bw3VJOQo","i":"https://shopping.toss.im/live/temp/2026-02-27/6667387d-2b7d-4257-88bb-4a6ef3bbca8c.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"뷰카 클래식 고불소 잇몸 치약, 프레쉬민트, 1000ppm, 110g, 4개입, 1개","u":"https://toss.im/_m/DPsFac1v","i":"https://shopping.toss.im/live/product/731255/7e199284-752c-400c-883b-52880c0f8760.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"듀오덤 밴드, 혼합형, 8매입, 1개","u":"https://toss.im/_m/5Z9ql1Ae","i":"https://shopping.toss.im/live/taca/ai/M2U5ODM2/QUljek1NbDR6TXlaZ3pNemRqWlAzSW5ZaytabUozaHpuTW1takVNY2lXTzA.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"한미 완전두유 검은콩 고칼슘, 190ml, 40개","u":"https://toss.im/_m/VVq80pNu","i":"https://shopping.toss.im/live/temp/2026-07-14/0bef079f-f012-4f99-be30-8edc660e9666.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"아임닭 맛있는 닭가슴살 김치 볶음밥, 200g, 20개","u":"https://toss.im/_m/H1xQAl2r","i":"https://shopping.toss.im/live/temp/2026-03-26/38cd653b-5602-471f-8306-a61ed4942d87.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"널담 고단백 배꼽 베이글, 맛혼합, 10개","u":"https://toss.im/_m/d4kcP1id","i":"https://shopping.toss.im/live/temp/2026-07-03/6b083d0c-c74f-467a-9ec8-a46fe748c635.png","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"에브리워터 무라벨, 500ml, 40개","u":"https://toss.im/_m/fzGDKM07","i":"https://shopping.toss.im/live/temp/2026-02-17/32d41410-98f1-42d9-a442-9e8820fad904.jpeg","p":null,"o":null,"s":"toss","src":"토스쇼핑"},{"t":"수뜰리에 클린 퍼퓸 포밍 핸드 워시, 블랑쉬향, 510ml, 2개","u":"https://toss.im/_m/7z8Rofto","i":"https://cdn.litt.ly/images/wWP5VSnHQVsfJhQZvvs30UyQKiVGIG6T?s=300x300&m=outside&f=webp","p":null,"o":null,"s":"toss","src":"토스쇼핑"}],"sns":"https://www.instagram.com/myntlab_official/","channels":[{"t":"💻MYNTLAB : 프리미엄 테크 리뷰 : 네이버 블로그","u":"https://blog.naver.com/myntlab"},{"t":"🍼육아는 장비빨: 민트파파의 찐리뷰 : 네이버 블로그","u":"https://blog.naver.com/mynt_papa"},{"t":"🌱기록하는 애빠 : 네이버 블로그","u":"https://blog.naver.com/kavill"}],"orig":"https://litt.ly/myntlab"};
+const PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">' +
+  '<rect width="300" height="300" fill="#EAF8F4"/>' +
+  '<path d="M150 205c0-38 19-66 49-77-4 42-24 65-49 77Z" fill="#B7E8DA"/>' +
+  '<path d="M150 205c-23-33-39-55-49-93 34 9 49 37 49 93Z" fill="#CFEFE6"/>' +
+  '<path d="M150 205v-36" stroke="#8FD6C3" stroke-width="4" stroke-linecap="round"/>' +
+  '<text x="150" y="243" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#8CBDB1">MyntLab</text>' +
+  '</svg>');
+
+function imgFallback(el){
+  el.onerror = null;
+  el.src = PLACEHOLDER;
+  el.classList.add('ph');
+  el.alt = '';
+}
+window.imgFallback = imgFallback;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = n => n.toLocaleString('ko-KR') + '원';
+const S = {}; DATA.sections.forEach(s => S[s.id] = s);
+const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+
+// 사전 계산: 할인율, 검색용 문자열
+DATA.products.forEach(p => {
+  if (p.p && p.o && p.o > p.p) p.d = Math.round((1 - p.p / p.o) * 100);
+  p.key = norm((p.t || '') + ' ' + (S[p.s] ? S[p.s].name : '') + ' ' + (p.src || ''));
+});
+
+const grid = document.getElementById('grid');
+const chipsEl = document.getElementById('chips');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+const qEl = document.getElementById('q');
+const clearEl = document.getElementById('clear');
+const toastEl = document.getElementById('toast');
+let state = { cat: 'all', q: '' };
+
+function cardHTML(p){
+  const sec = S[p.s] || {name:'추천', color:'#0F766E'};
+  const price = p.p
+    ? '<span class="now">' + won(p.p) + '</span>' + (p.o && p.o > p.p ? '<span class="was">' + won(p.o) + '</span>' : '')
+    : '<span class="none">가격은 링크에서 확인</span>';
+  const disc = p.d ? '<span class="disc">' + p.d + '%</span>' : '';
+  const img = p.i
+    ? '<img src="' + esc(p.i) + '" alt="' + esc(p.t) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="imgFallback(this)">'
+    : '<img class="ph" src="' + PLACEHOLDER + '" alt="">';
+  return '<a class="card" href="' + esc(p.u) + '" target="_blank" rel="noopener noreferrer">'
+    + '<div class="thumb">' + img
+    + '<span class="badge" style="color:' + sec.color + '"><i></i>' + esc(sec.name) + '</span>' + disc + '</div>'
+    + '<div class="body"><h3 class="name">' + esc(p.t) + '</h3>'
+    + '<div class="price">' + price + '</div>'
+    + '<div class="src"><span>' + esc(p.src || '') + '</span><span class="go">바로가기 ↗</span></div>'
+    + '</div></a>';
+}
+
+function render(){
+  const q = norm(state.q);
+  const list = DATA.products.filter(p =>
+    (state.cat === 'all' || p.s === state.cat) && (!q || p.key.includes(q)));
+  grid.innerHTML = list.map(cardHTML).join('');
+  emptyEl.classList.toggle('on', list.length === 0);
+  grid.style.display = list.length ? '' : 'none';
+  const label = state.cat === 'all' ? '전체' : S[state.cat].name;
+  countEl.innerHTML = (q ? '검색 <b>' + esc(state.q.trim()) + '</b> · ' : '')
+    + '<b>' + list.length + '</b>개 <span style="color:#94A3B8">/ ' + label + ' ' + DATA.products.length + '개</span>';
+}
+
+function buildChips(){
+  const items = [{id:'all', name:'전체', emoji:'✨', n:DATA.products.length}].concat(
+    DATA.sections.map(s => ({id:s.id, name:s.name, emoji:s.emoji, n:DATA.products.filter(p => p.s === s.id).length})));
+  chipsEl.innerHTML = items.map(it =>
+    '<button class="chip" type="button" role="button" data-cat="' + it.id + '" aria-pressed="' + (it.id === state.cat) + '">'
+    + it.emoji + ' ' + esc(it.name) + '<span class="n">' + it.n + '</span></button>').join('');
+}
+
+function setCat(id){
+  state.cat = id;
+  [...chipsEl.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === id)));
+  const active = chipsEl.querySelector('[aria-pressed="true"]');
+  if (active) active.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  render();
+}
+
+chipsEl.addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (b) setCat(b.dataset.cat);
+});
+
+let t;
+qEl.addEventListener('input', () => {
+  clearEl.classList.toggle('on', qEl.value.length > 0);
+  clearTimeout(t);
+  t = setTimeout(() => { state.q = qEl.value; render(); }, 90);
+});
+qEl.addEventListener('search', () => { state.q = qEl.value; render(); });
+clearEl.addEventListener('click', () => { qEl.value = ''; state.q = ''; clearEl.classList.remove('on'); render(); qEl.focus(); });
+document.getElementById('reset').addEventListener('click', () => {
+  qEl.value = ''; state.q = ''; clearEl.classList.remove('on'); setCat('all'); window.scrollTo({top:0, behavior:'smooth'});
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); }
+});
+
+buildChips();
+render();
+</script>
+</body>
+</html>
